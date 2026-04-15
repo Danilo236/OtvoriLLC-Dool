@@ -84,6 +84,55 @@
       .logo-slide-item { padding: 0 28px; }
       .logo-slide-item img { height: 22px; max-width: 110px; }
     }
+
+    /* ===== COSMIC CARD ===== */
+    @keyframes cn-nebula-pulse {
+      0%,100% { opacity:.80; transform:scale(1); }
+      50%      { opacity:.98; transform:scale(1.08); }
+    }
+    @keyframes cn-holo-shift {
+      0%   { background-position:0% 0%; }
+      50%  { background-position:100% 100%; }
+      100% { background-position:0% 0%; }
+    }
+    @keyframes cn-stars-drift {
+      0%   { background-position:0px 0px,0px 0px; }
+      100% { background-position:380px 228px,200px 150px; }
+    }
+    .cn-nebula1 { animation: cn-nebula-pulse 7s ease-in-out infinite; }
+    .cn-nebula2 { animation: cn-nebula-pulse 9s ease-in-out infinite reverse; }
+    .cn-stars-drift { animation: cn-stars-drift 90s linear infinite; }
+    .cn-holo { animation: cn-holo-shift 4s ease infinite; }
+
+    /* ===== GRADIENT CARDS ===== */
+    .gradient-card {
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+    }
+    .gradient-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.10);
+    }
+
+    /* ===== HERO CARD — mobile scale ===== */
+    .hero-card-wrap {
+      display: flex;
+      justify-content: center;
+      overflow: visible;
+    }
+    @media (max-width: 767px) {
+      .hero-card-wrap {
+        width: 100%;
+        height: 230px;
+        overflow: hidden;
+        align-items: flex-start;
+        margin-top: -8px;
+      }
+      .hero-card-scene {
+        transform: scale(0.58);
+        transform-origin: top center;
+        flex-shrink: 0;
+      }
+    }
   </style>
 </head>
 <body class="bg-white text-gray-900 overflow-x-hidden">
@@ -114,28 +163,25 @@
 </nav>
 
 <!-- ===================== HERO ===================== -->
-<section class="pt-14 bg-white min-h-[60vh] flex flex-col justify-center overflow-visible">
+<section class="pt-24 md:pt-14 bg-white min-h-[60vh] flex flex-col justify-center overflow-visible">
   <div class="max-w-7xl mx-auto w-full px-6 md:px-12 lg:px-16 py-10 flex flex-col md:flex-row items-center gap-12">
     <!-- Left -->
     <div class="flex-1 max-w-xl">
-      <h1 class="text-5xl font-black leading-tight mb-4">
-        <span class="text-gray-700 font-semibold text-4xl">do</span> <span class="relative inline-block">
-          Formation
-          <span class="absolute inset-x-0 bottom-1 h-3.5 bg-primary -z-10 rounded-sm"></span>
-        </span><br/>
-        Faster
+      <h1 class="text-2xl md:text-4xl font-black leading-tight mb-4">
+        Open Your US LLC in <span class="relative inline-block" style="color:#d97706;">24 Hours<span class="absolute inset-x-0 bottom-1 h-3.5 bg-primary -z-10 rounded-sm"></span></span> - 100% Online
       </h1>
       <p class="text-gray-500 text-base mb-8 leading-relaxed max-w-md">
-        Start your US LLC or C-Corp from anywhere in the world. We handle the paperwork — you focus on building.
+        We take care of the entire setup process for you. From documents to payment systems, everything is handled so you can scale faster.
       </p>
-      <div class="flex items-center gap-3 mb-10">
+      <div class="flex items-center gap-3 mb-10 md:mb-10" style="margin-bottom: clamp(8px, 2.5vw, 40px);">
         <a href="#" class="bg-primary text-black font-bold px-6 py-3 rounded-full text-sm hover:opacity-90">Start My Business</a>
       </div>
     </div>
     <!-- Right – card + globe + subtle widgets -->
-    <div class="flex-1 flex justify-center items-center relative">
+    <div class="flex-1 flex justify-center items-center relative" style="align-self:center;">
+      <div class="hero-card-wrap">
       <!-- outer wrapper – wide enough for globe to peek from right -->
-      <div class="relative" style="width:600px; height:440px;">
+      <div class="hero-card-scene relative" style="width:600px; height:440px; perspective:1200px;">
 
         <!-- ===== GLOBE — behind the card ===== -->
         <!-- Centered at right-center of container so it peeks right/top/bottom of card -->
@@ -143,80 +189,117 @@
           <canvas id="card-globe" style="width:100%; height:100%; border-radius:50%; opacity:0; transition:opacity 1.4s ease;"></canvas>
         </div>
 
-        <!-- ===== MAIN CREDIT CARD (above globe) ===== -->
-        <div class="bg-primary rounded-3xl shadow-2xl" style="position:absolute; left:0; top:50%; transform:translateY(-50%); width:380px; height:228px; z-index:10; overflow:hidden;">
+        <!-- ===== MAIN CREDIT CARD — cosmic yellow ===== -->
+        <div id="cosmic-card" style="position:absolute;left:0;top:50%;width:380px;height:228px;z-index:10;transform:translateY(-50%) rotateX(5deg) rotateY(-8deg);transition:transform 0.12s ease-out;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(250,211,51,0.32),0 0 40px rgba(250,211,51,0.15);">
+          <!-- Pastel amber base -->
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#7a5500 0%,#a06a00 35%,#c48a10 65%,#e8b830 100%);"></div>
+          <!-- Nebula glow 1 -->
+          <div class="cn-nebula1" style="position:absolute;inset:0;background:radial-gradient(ellipse at 25% 35%,rgba(250,211,51,0.50) 0%,transparent 55%),radial-gradient(ellipse at 78% 68%,rgba(251,191,36,0.40) 0%,transparent 50%),radial-gradient(ellipse at 55% 12%,rgba(245,158,11,0.35) 0%,transparent 45%);opacity:0.85;"></div>
+          <!-- Nebula glow 2 aurora -->
+          <div class="cn-nebula2" style="position:absolute;inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse at 82% 18%,rgba(253,230,138,0.55) 0%,transparent 45%),radial-gradient(ellipse at 18% 78%,rgba(250,211,51,0.45) 0%,transparent 50%),radial-gradient(ellipse at 60% 52%,rgba(254,243,199,0.30) 0%,transparent 40%);opacity:0.65;"></div>
+          <!-- Stars small -->
+          <div style="position:absolute;inset:0;opacity:0.5;background-image:radial-gradient(1px 1px at 8% 18%,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 23% 64%,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 38% 11%,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 53% 79%,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 67% 33%,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 79% 56%,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 89% 17%,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 13% 91%,rgba(255,255,255,.7),transparent),radial-gradient(1.5px 1.5px at 45% 44%,rgba(250,211,51,.7),transparent),radial-gradient(1.5px 1.5px at 71% 83%,rgba(250,211,51,.6),transparent),radial-gradient(1.5px 1.5px at 31% 29%,rgba(253,230,138,.6),transparent);"></div>
+          <!-- Stars large drifting -->
+          <div class="cn-stars-drift" style="position:absolute;inset:0;opacity:0.55;background-image:radial-gradient(2px 2px at 18% 28%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 60% 68%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 83% 12%,rgba(255,255,255,.6),transparent),radial-gradient(2px 2px at 41% 87%,rgba(255,255,255,.6),transparent);background-size:380px 228px;"></div>
+          <!-- Holographic shimmer -->
+          <div class="cn-holo" style="position:absolute;inset:0;background:linear-gradient(45deg,transparent 30%,rgba(250,211,51,.10) 40%,rgba(255,245,157,.22) 50%,rgba(250,211,51,.10) 60%,transparent 70%);background-size:300% 300%;"></div>
+          <!-- American flag — subtle transparent overlay -->
+          <svg viewBox="0 0 380 228" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.13;pointer-events:none;">
+            <rect x="0" y="0"      width="380" height="17.54" fill="#B22234"/>
+            <rect x="0" y="17.54"  width="380" height="17.54" fill="white"/>
+            <rect x="0" y="35.08"  width="380" height="17.54" fill="#B22234"/>
+            <rect x="0" y="52.62"  width="380" height="17.54" fill="white"/>
+            <rect x="0" y="70.15"  width="380" height="17.54" fill="#B22234"/>
+            <rect x="0" y="87.69"  width="380" height="17.54" fill="white"/>
+            <rect x="0" y="105.23" width="380" height="17.54" fill="#B22234"/>
+            <rect x="0" y="122.77" width="380" height="17.54" fill="white"/>
+            <rect x="0" y="140.31" width="380" height="17.54" fill="#B22234"/>
+            <rect x="0" y="157.85" width="380" height="17.54" fill="white"/>
+            <rect x="0" y="175.38" width="380" height="17.54" fill="#B22234"/>
+            <rect x="0" y="192.92" width="380" height="17.54" fill="white"/>
+            <rect x="0" y="210.46" width="380" height="17.54" fill="#B22234"/>
+            <rect x="0" y="0" width="152" height="122.77" fill="#3C3B6E"/>
+            <g fill="white">
+              <text x="7"  y="10"  font-size="7">★</text><text x="28" y="10"  font-size="7">★</text><text x="50" y="10"  font-size="7">★</text><text x="71" y="10"  font-size="7">★</text><text x="93" y="10"  font-size="7">★</text><text x="114" y="10"  font-size="7">★</text>
+              <text x="18" y="24"  font-size="7">★</text><text x="40" y="24"  font-size="7">★</text><text x="61" y="24"  font-size="7">★</text><text x="83" y="24"  font-size="7">★</text><text x="104" y="24" font-size="7">★</text>
+              <text x="7"  y="38"  font-size="7">★</text><text x="28" y="38"  font-size="7">★</text><text x="50" y="38"  font-size="7">★</text><text x="71" y="38"  font-size="7">★</text><text x="93" y="38"  font-size="7">★</text><text x="114" y="38"  font-size="7">★</text>
+              <text x="18" y="52"  font-size="7">★</text><text x="40" y="52"  font-size="7">★</text><text x="61" y="52"  font-size="7">★</text><text x="83" y="52"  font-size="7">★</text><text x="104" y="52" font-size="7">★</text>
+              <text x="7"  y="66"  font-size="7">★</text><text x="28" y="66"  font-size="7">★</text><text x="50" y="66"  font-size="7">★</text><text x="71" y="66"  font-size="7">★</text><text x="93" y="66"  font-size="7">★</text><text x="114" y="66"  font-size="7">★</text>
+              <text x="18" y="80"  font-size="7">★</text><text x="40" y="80"  font-size="7">★</text><text x="61" y="80"  font-size="7">★</text><text x="83" y="80"  font-size="7">★</text><text x="104" y="80" font-size="7">★</text>
+              <text x="7"  y="94"  font-size="7">★</text><text x="28" y="94"  font-size="7">★</text><text x="50" y="94"  font-size="7">★</text><text x="71" y="94"  font-size="7">★</text><text x="93" y="94"  font-size="7">★</text><text x="114" y="94"  font-size="7">★</text>
+              <text x="18" y="108" font-size="7">★</text><text x="40" y="108" font-size="7">★</text><text x="61" y="108" font-size="7">★</text><text x="83" y="108" font-size="7">★</text><text x="104" y="108" font-size="7">★</text>
+              <text x="7"  y="121" font-size="7">★</text><text x="28" y="121" font-size="7">★</text><text x="50" y="121" font-size="7">★</text><text x="71" y="121" font-size="7">★</text><text x="93" y="121" font-size="7">★</text><text x="114" y="121" font-size="7">★</text>
+            </g>
+          </svg>
           <!-- Card content -->
-          <div style="padding:26px 26px 20px 26px; height:100%; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box;">
-            <!-- Top row -->
-            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div style="position:absolute;inset:0;z-index:10;padding:22px 24px 18px 24px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
               <div>
-                <p style="font-size:13px; font-weight:800; color:#78350f; letter-spacing:0.06em; margin:0 0 2px 0;">US LLC</p>
-                <p style="font-size:10px; color:#92400e; margin:0;">Business Card</p>
+                <p style="font-size:13px;font-weight:800;color:#fad333;letter-spacing:0.06em;margin:0 0 2px 0;text-shadow:0 0 12px rgba(250,211,51,.6);">US LLC</p>
+                <p style="font-size:10px;color:rgba(250,211,51,.7);margin:0;">Business Card</p>
               </div>
-              <!-- EMV chip -->
-              <div style="width:34px; height:26px; background:linear-gradient(135deg,#d97706,#fbbf24); border-radius:5px; box-shadow:inset 0 1px 2px rgba(0,0,0,0.12);"></div>
+              <!-- EMV chip metallic -->
+              <div style="width:34px;height:26px;background:linear-gradient(135deg,#c0a060 0%,#e8d090 40%,#b89040 100%);border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.3);position:relative;">
+                <div style="position:absolute;top:8px;left:4px;right:4px;height:1px;background:rgba(0,0,0,.25);"></div>
+                <div style="position:absolute;top:14px;left:4px;right:4px;height:1px;background:rgba(0,0,0,.25);"></div>
+                <div style="position:absolute;top:6px;left:50%;width:1px;height:14px;background:rgba(0,0,0,.2);transform:translateX(-50%);"></div>
+              </div>
             </div>
-            <!-- Card number -->
-            <p style="font-family:'Courier New',monospace; font-size:16px; font-weight:700; letter-spacing:0.22em; color:#1c1c1c; margin:0;">•••• •••• •••• 4291</p>
-            <!-- Bottom row -->
-            <div style="display:flex; justify-content:space-between; align-items:flex-end;">
-              <div>
-                <p style="font-size:9px; color:#92400e; letter-spacing:0.1em; text-transform:uppercase; margin:0 0 3px 0;">Cardholder</p>
-                <p style="font-size:11px; font-weight:600; color:#1c1c1c; margin:0;">Alex Johnson</p>
-              </div>
-              <div style="display:flex;">
-                <div style="width:28px; height:28px; background:#ef4444; border-radius:50%; opacity:0.85;"></div>
-                <div style="width:28px; height:28px; background:#f97316; border-radius:50%; opacity:0.85; margin-left:-10px;"></div>
+            <div style="display:flex;justify-content:flex-end;align-items:flex-end;">
+              <div style="display:flex;align-items:center;">
+                <div style="width:28px;height:28px;background:#ef4444;border-radius:50%;opacity:.9;"></div>
+                <div style="width:28px;height:28px;background:#f97316;border-radius:50%;opacity:.9;margin-left:-10px;"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ===== WIDGET: LLC Formed — top-left, above card ===== -->
-        <div style="position:absolute; top:18px; left:12px; background:rgba(255,255,255,0.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(0,0,0,0.06); border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.08); padding:7px 11px; display:flex; align-items:center; gap:7px; z-index:20; white-space:nowrap;">
-          <div style="width:26px; height:26px; background:#dcfce7; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            <svg width="12" height="12" fill="none" stroke="#16a34a" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <!-- ===== WIDGET: LLC Formed — hovers near top of card ===== -->
+        <div style="position:absolute; top:72px; left:22px; background:white; border:1px solid rgba(0,0,0,0.07); border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.10); padding:10px 15px; display:flex; align-items:center; gap:10px; z-index:20; white-space:nowrap;">
+          <div style="width:34px; height:34px; background:#dcfce7; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <svg width="15" height="15" fill="none" stroke="#16a34a" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
           </div>
           <div>
-            <p style="font-size:11px; font-weight:700; color:#111; margin:0; line-height:1.2;">LLC Formed!</p>
-            <p style="font-size:9px; color:#6b7280; margin:0;">2 days</p>
+            <p style="font-size:13px; font-weight:700; color:#111; margin:0; line-height:1.3;">LLC Formed!</p>
+            <p style="font-size:11px; color:#6b7280; margin:0;">2 days ago</p>
           </div>
         </div>
 
-        <!-- ===== WIDGET: Stripe — right side, upper ===== -->
-        <div style="position:absolute; top:80px; right:4px; background:rgba(255,255,255,0.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(0,0,0,0.06); border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.08); padding:7px 11px; display:flex; align-items:center; gap:7px; z-index:20; white-space:nowrap;">
-          <div style="width:26px; height:26px; background:#ede9fe; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden;">
-            <img src="logos/stripe.svg" alt="Stripe" style="width:16px; height:auto;">
+        <!-- ===== WIDGET: Stripe — on the globe, upper-right ===== -->
+        <div style="position:absolute; top:106px; right:18px; background:white; border:1px solid rgba(0,0,0,0.07); border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.10); padding:10px 15px; display:flex; align-items:center; gap:10px; z-index:20; white-space:nowrap;">
+          <div style="width:34px; height:34px; background:#ede9fe; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden;">
+            <img src="logos/stripe.svg" alt="Stripe" style="width:20px; height:auto;">
           </div>
           <div>
-            <p style="font-size:11px; font-weight:700; color:#111; margin:0; line-height:1.2;">Stripe</p>
-            <p style="font-size:9px; color:#6b7280; margin:0;">Payments Ready</p>
+            <p style="font-size:13px; font-weight:700; color:#111; margin:0; line-height:1.3;">Stripe</p>
+            <p style="font-size:11px; color:#6b7280; margin:0;">Payments Ready</p>
           </div>
         </div>
 
-        <!-- ===== WIDGET: Mercury — right side, lower ===== -->
-        <div style="position:absolute; bottom:80px; right:4px; background:rgba(255,255,255,0.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(0,0,0,0.06); border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.08); padding:7px 11px; display:flex; align-items:center; gap:7px; z-index:20; white-space:nowrap;">
-          <div style="width:26px; height:26px; background:#dcfce7; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden;">
-            <img src="logos/mercury.svg" alt="Mercury" style="width:16px; height:auto;">
+        <!-- ===== WIDGET: Mercury — on the globe, lower-right ===== -->
+        <div style="position:absolute; bottom:106px; right:18px; background:white; border:1px solid rgba(0,0,0,0.07); border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.10); padding:10px 15px; display:flex; align-items:center; gap:10px; z-index:20; white-space:nowrap;">
+          <div style="width:34px; height:34px; background:#dcfce7; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden;">
+            <img src="logos/mercury.svg" alt="Mercury" style="width:20px; height:auto;">
           </div>
           <div>
-            <p style="font-size:11px; font-weight:700; color:#111; margin:0; line-height:1.2;">Mercury</p>
-            <p style="font-size:9px; color:#6b7280; margin:0;">Bank Account Active</p>
+            <p style="font-size:13px; font-weight:700; color:#111; margin:0; line-height:1.3;">Mercury</p>
+            <p style="font-size:11px; color:#6b7280; margin:0;">Bank Account Active</p>
           </div>
         </div>
 
-        <!-- ===== WIDGET: Revenue — bottom-left, below card ===== -->
-        <div style="position:absolute; bottom:18px; left:12px; background:rgba(255,255,255,0.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(0,0,0,0.06); border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.08); padding:7px 11px; display:flex; align-items:center; gap:7px; z-index:20; white-space:nowrap;">
-          <div style="width:26px; height:26px; background:#eff6ff; border-radius:50%; display:flex; align-items:center; justify-content:center;">
-            <svg width="11" height="11" fill="none" stroke="#3b82f6" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        <!-- ===== WIDGET: Revenue — hovers near bottom of card ===== -->
+        <div style="position:absolute; bottom:72px; left:22px; background:white; border:1px solid rgba(0,0,0,0.07); border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.10); padding:10px 15px; display:flex; align-items:center; gap:10px; z-index:20; white-space:nowrap;">
+          <div style="width:34px; height:34px; background:#eff6ff; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+            <svg width="14" height="14" fill="none" stroke="#3b82f6" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
           </div>
           <div>
-            <p style="font-size:9px; color:#6b7280; margin:0;">Revenue</p>
-            <p style="font-size:12px; font-weight:700; color:#111; margin:0; line-height:1.3;">$12,400</p>
+            <p style="font-size:11px; color:#6b7280; margin:0;">Revenue</p>
+            <p style="font-size:14px; font-weight:700; color:#111; margin:0; line-height:1.3;">$12,400</p>
           </div>
         </div>
 
       </div>
+      </div><!-- /hero-card-wrap -->
     </div>
   </div>
 </section>
@@ -267,256 +350,473 @@
   </div>
 </section>
 
-<!-- ===================== START SMART ===================== -->
-<section class="py-20 bg-white">
+<!-- ===================== WHY OPEN A US LLC ===================== -->
+<section class="py-20" style="background:#F9FAFB;">
   <div class="max-w-7xl mx-auto px-6">
-    <div class="flex items-center gap-2 mb-2">
-      <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-    </div>
-    <h2 class="text-3xl font-black mb-2">Start Smart, Stay Compliant</h2>
-    <p class="text-gray-500 text-sm mb-12 max-w-lg">Everything you need to launch and run your US business from anywhere in the world.</p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <!-- Card 1 -->
-      <div class="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 bg-lightgold rounded-xl flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        </div>
-        <h3 class="font-bold text-sm mb-2">LLC or C-Corp Formation</h3>
-        <p class="text-gray-500 text-xs leading-relaxed">We file your articles of organization or incorporation and get your entity registered quickly.</p>
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:48px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
+        <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
       </div>
-      <!-- Card 2 -->
-      <div class="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 bg-lightgreen rounded-xl flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+      <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;margin:0 0 12px;">Why Open a US LLC?</h2>
+      <p class="text-gray-500 text-sm leading-relaxed" style="max-width:520px;margin:0 auto;">
+        A US LLC gives global entrepreneurs access to the world's most powerful financial ecosystem — legally, efficiently, and affordably.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- ── CARD 1: 0% US Tax ─────────────────────────── -->
+      <div class="gradient-card relative overflow-hidden rounded-2xl p-8 shadow-sm cursor-pointer" style="background:linear-gradient(135deg,#FEF4CC 0%,#FDE68A44 100%); min-height:280px;">
+        <!-- decorative SVG -->
+        <div class="absolute pointer-events-none" style="right:-24px;bottom:-24px;width:210px;height:210px;opacity:0.85;">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sg1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+            </defs>
+            <!-- shield body -->
+            <path d="M100 18 L168 48 L168 102 C168 142 136 167 100 182 C64 167 32 142 32 102 L32 48 Z" fill="url(#sg1a)" opacity="0.18"/>
+            <path d="M100 28 L160 55 L160 102 C160 138 131 161 100 174 C69 161 40 138 40 102 L40 55 Z" fill="url(#sg1a)" opacity="0.38"/>
+            <path d="M100 38 L152 62 L152 102 C152 134 126 155 100 166 C74 155 48 134 48 102 L48 62 Z" fill="url(#sg1a)" opacity="0.22"/>
+            <!-- dollar -->
+            <text x="100" y="118" text-anchor="middle" font-size="46" font-weight="800" fill="#d97706" opacity="0.85" font-family="Inter,sans-serif">$</text>
+            <!-- scattered coins -->
+            <circle cx="44" cy="152" r="13" fill="#fbbf24" opacity="0.35"/>
+            <circle cx="162" cy="38"  r="9"  fill="#fbbf24" opacity="0.30"/>
+            <circle cx="28"  cy="82"  r="6"  fill="#f59e0b" opacity="0.28"/>
+            <circle cx="170" cy="130" r="7"  fill="#fbbf24" opacity="0.28"/>
+          </svg>
         </div>
-        <h3 class="font-bold text-sm mb-2">Registered Agent Service</h3>
-        <p class="text-gray-500 text-xs leading-relaxed">We act as your registered agent, receiving legal documents on behalf of your company.</p>
-      </div>
-      <!-- Card 3 -->
-      <div class="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 bg-aliceblue rounded-xl flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+        <!-- content -->
+        <div class="relative z-10 flex flex-col h-full" style="min-height:240px;">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-gray-700 w-fit" style="background:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.9);backdrop-filter:blur(8px);">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#f59e0b;"></span>
+            Minimal Costs
+          </div>
+          <h3 class="text-xl font-black text-gray-900 mb-3 leading-tight">Potential 0% US Tax</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6" style="max-width:17rem;">
+            Operate under a US LLC structure that may allow 0% US tax if specific conditions are met. Keep more of your earnings while staying fully compliant with regulations.
+          </p>
         </div>
-        <h3 class="font-bold text-sm mb-2">US Business Banking</h3>
-        <p class="text-gray-500 text-xs leading-relaxed">Open a real US business bank account to receive payments from customers worldwide.</p>
       </div>
-      <!-- Card 4 -->
-      <div class="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 bg-lightpink rounded-xl flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+
+      <!-- ── CARD 2: Global Expansion ─────────────────── -->
+      <div class="gradient-card relative overflow-hidden rounded-2xl p-8 shadow-sm cursor-pointer" style="background:linear-gradient(135deg,#EEF3FE 0%,#BFDBFE44 100%); min-height:280px;">
+        <div class="absolute pointer-events-none" style="right:-24px;bottom:-24px;width:210px;height:210px;opacity:0.85;">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sg2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="72" fill="url(#sg2a)" opacity="0.15"/>
+            <circle cx="100" cy="100" r="72" stroke="#3b82f6" stroke-width="1.8" opacity="0.35" fill="none"/>
+            <!-- latitude lines -->
+            <ellipse cx="100" cy="100" rx="72" ry="24" stroke="#3b82f6" stroke-width="1.4" opacity="0.28" fill="none"/>
+            <ellipse cx="100" cy="100" rx="72" ry="48" stroke="#3b82f6" stroke-width="1.4" opacity="0.22" fill="none"/>
+            <!-- longitude lines -->
+            <ellipse cx="100" cy="100" rx="24" ry="72" stroke="#3b82f6" stroke-width="1.4" opacity="0.28" fill="none"/>
+            <ellipse cx="100" cy="100" rx="48" ry="72" stroke="#3b82f6" stroke-width="1.4" opacity="0.22" fill="none"/>
+            <!-- glowing dots -->
+            <circle cx="62"  cy="84"  r="5.5" fill="#3b82f6" opacity="0.75"/>
+            <circle cx="132" cy="68"  r="4.5" fill="#60a5fa" opacity="0.75"/>
+            <circle cx="122" cy="122" r="5.5" fill="#3b82f6" opacity="0.75"/>
+            <circle cx="76"  cy="128" r="4"   fill="#60a5fa" opacity="0.65"/>
+            <circle cx="148" cy="105" r="4"   fill="#93c5fd" opacity="0.65"/>
+            <!-- arc connections -->
+            <path d="M62 84 Q97 52 132 68"   stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="4,3" fill="none" opacity="0.5"/>
+            <path d="M132 68 Q142 95 122 122" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="4,3" fill="none" opacity="0.5"/>
+            <path d="M76 128 Q88 152 122 122" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4,3" fill="none" opacity="0.4"/>
+          </svg>
         </div>
-        <h3 class="font-bold text-sm mb-2">24/7 Expert Support</h3>
-        <p class="text-gray-500 text-xs leading-relaxed">Get answers from our team of formation experts anytime you need help.</p>
-      </div>
-      <!-- Card 5 -->
-      <div class="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 bg-lightbrown rounded-xl flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-yellow-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <div class="relative z-10 flex flex-col" style="min-height:240px;">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-gray-700 w-fit" style="background:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.9);backdrop-filter:blur(8px);">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#3b82f6;"></span>
+            More Customers
+          </div>
+          <h3 class="text-xl font-black text-gray-900 mb-3 leading-tight">Global Expansion</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6" style="max-width:17rem;">
+            Work with clients worldwide, invoice in 135+ currencies, and scale your business beyond local limitations with a globally recognized company structure.
+          </p>
         </div>
-        <h3 class="font-bold text-sm mb-2">Bookkeeping & Taxes</h3>
-        <p class="text-gray-500 text-xs leading-relaxed">We keep your books clean and file your business taxes so you stay compliant year-round.</p>
       </div>
-      <!-- Card 6 -->
-      <div class="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 bg-lightgreen rounded-xl flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+
+      <!-- ── CARD 3: Payment Processors ───────────────── -->
+      <div class="gradient-card relative overflow-hidden rounded-2xl p-8 shadow-sm cursor-pointer" style="background:linear-gradient(135deg,#F2D1CC 0%,#DDD6FE44 100%); min-height:280px;">
+        <div class="absolute pointer-events-none" style="right:-24px;bottom:-24px;width:210px;height:210px;opacity:0.85;">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sg3a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+            </defs>
+            <!-- card shadow -->
+            <rect x="38" y="72" width="136" height="85" rx="13" fill="#7c3aed" opacity="0.10" transform="rotate(-7 106 114)"/>
+            <!-- main card -->
+            <rect x="30" y="62" width="136" height="85" rx="13" fill="url(#sg3a)" opacity="0.45" transform="rotate(-7 98 104)"/>
+            <rect x="30" y="62" width="136" height="85" rx="13" fill="none" stroke="#7c3aed" stroke-width="1.6" opacity="0.38" transform="rotate(-7 98 104)"/>
+            <!-- stripe on card -->
+            <rect x="30" y="85" width="136" height="18" fill="#7c3aed" opacity="0.25" transform="rotate(-7 98 104)"/>
+            <!-- chip -->
+            <rect x="50" y="70" width="22" height="16" rx="4" fill="#ede9fe" opacity="0.85" transform="rotate(-7 98 104)"/>
+            <!-- success badge -->
+            <circle cx="155" cy="62" r="17" fill="#10b981" opacity="0.92"/>
+            <path d="M147 62 l5.5 5.5 l10-11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- transaction wave -->
+            <path d="M38 162 Q58 148 78 156 Q98 164 118 150 Q138 136 162 148" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="3,3" fill="none" opacity="0.38"/>
+          </svg>
         </div>
-        <h3 class="font-bold text-sm mb-2">Business Compliance</h3>
-        <p class="text-gray-500 text-xs leading-relaxed">We remind you of deadlines and handle annual reports so your business stays in good standing.</p>
+        <div class="relative z-10 flex flex-col" style="min-height:240px;">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-gray-700 w-fit" style="background:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.9);backdrop-filter:blur(8px);">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#7c3aed;"></span>
+            Easy Payments
+          </div>
+          <h3 class="text-xl font-black text-gray-900 mb-3 leading-tight">Access to Payment Processors</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6" style="max-width:17rem;">
+            Unlock Stripe and other global payment systems to accept payments seamlessly from clients anywhere in the world without limitations.
+          </p>
+        </div>
       </div>
+
+      <!-- ── CARD 4: Bank Account ───────────────────────── -->
+      <div class="gradient-card relative overflow-hidden rounded-2xl p-8 shadow-sm cursor-pointer" style="background:linear-gradient(135deg,#D0F4DB 0%,#A7F3D044 100%); min-height:280px;">
+        <div class="absolute pointer-events-none" style="right:-24px;bottom:-24px;width:210px;height:210px;opacity:0.85;">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sg4a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+            </defs>
+            <!-- dashboard panel -->
+            <rect x="22" y="36" width="158" height="108" rx="14" fill="url(#sg4a)" opacity="0.18"/>
+            <rect x="22" y="36" width="158" height="108" rx="14" stroke="#10b981" stroke-width="1.8" opacity="0.38" fill="none"/>
+            <!-- label row -->
+            <rect x="36" y="52" width="55" height="7" rx="3.5" fill="#10b981" opacity="0.38"/>
+            <!-- balance value -->
+            <rect x="36" y="65" width="88" height="13" rx="6" fill="#10b981" opacity="0.55"/>
+            <!-- bar chart -->
+            <rect x="36"  cy="100" x="36"  y="100" width="16" height="30" rx="3" fill="#34d399" opacity="0.45"/>
+            <rect x="58"  y="88"  width="16" height="42" rx="3" fill="#10b981" opacity="0.55"/>
+            <rect x="80"  y="95"  width="16" height="35" rx="3" fill="#34d399" opacity="0.45"/>
+            <rect x="102" y="82"  width="16" height="48" rx="3" fill="#059669" opacity="0.50"/>
+            <rect x="124" y="90"  width="16" height="40" rx="3" fill="#34d399" opacity="0.45"/>
+            <!-- floating card below panel -->
+            <rect x="30" y="154" width="96" height="30" rx="10" fill="url(#sg4a)" opacity="0.55"/>
+            <rect x="40" y="161" width="22" height="13" rx="4" fill="#ecfdf5" opacity="0.80"/>
+            <circle cx="110" cy="168" r="7" fill="#6ee7b7" opacity="0.6"/>
+            <circle cx="122" cy="168" r="7" fill="#059669" opacity="0.55" style="margin-left:-4px"/>
+          </svg>
+        </div>
+        <div class="relative z-10 flex flex-col" style="min-height:240px;">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-gray-700 w-fit" style="background:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.9);backdrop-filter:blur(8px);">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#10b981;"></span>
+            Safe Banking
+          </div>
+          <h3 class="text-xl font-black text-gray-900 mb-3 leading-tight">US Business Bank Account</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6" style="max-width:17rem;">
+            Open a dedicated US business bank account to manage your funds, receive international payments, and operate like a truly global company.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 0% TAX SECTION ===================== -->
+<style>
+  #tax-section {
+    padding: 108px 16px;
+    background: #fff;
+  }
+  .tax-cols {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    max-width: 1000px;
+    margin: 64px auto 0;
+  }
+  .tax-content { flex: 1; }
+  .tax-content p.tax-lead {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #444;
+    margin: 0 0 24px;
+  }
+  .tax-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tax-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #111;
+  }
+  .tax-list li .tax-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fef4cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tax-note {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    padding: 16px 20px;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    margin: 0;
+  }
+  .tax-globe-wrap {
+    flex: 0 0 420px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #tax-globe {
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+  /* floating badge on globe */
+  .tax-globe-badge {
+    position: absolute;
+    top: 32px;
+    right: 16px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .tax-globe-badge-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #fef4cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .tax-globe-badge-icon span {
+    font-size: 20px;
+    font-weight: 900;
+    color: #d97706;
+    line-height: 1;
+  }
+  .tax-globe-badge-text { line-height: 1.3; }
+  .tax-globe-badge-text strong { font-size: 15px; font-weight: 800; display: block; color: #111; }
+  .tax-globe-badge-text em { font-size: 12px; color: #888; font-style: normal; }
+  /* second small badge bottom-left */
+  .tax-globe-badge2 {
+    position: absolute;
+    bottom: 48px;
+    left: 8px;
+    background: #111;
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .tax-globe-badge2 span { font-size: 13px; font-weight: 700; color: #fad333; }
+  .tax-globe-badge2 em { font-size: 11px; color: rgba(255,255,255,0.6); font-style: normal; }
+
+  @media (max-width: 900px) {
+    .tax-cols { flex-direction: column-reverse; gap: 40px; }
+    .tax-globe-wrap { flex: none; width: 100%; max-width: 360px; }
+    #tax-globe { width: 100%; height: auto; aspect-ratio: 1; }
+  }
+  @media (max-width: 768px) {
+    #tax-section { padding: 64px 16px; }
+  }
+</style>
+
+<section id="tax-section">
+  <div style="max-width:1000px;margin:0 auto;">
+    <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;text-align:center;margin:0;">
+      How Does <span style="color:#d97706;">0% US Tax</span> Work?
+    </h2>
+
+    <div class="tax-cols">
+
+      <!-- Text -->
+      <div class="tax-content">
+        <p class="tax-lead">If you meet the following conditions, you may qualify for 0% US tax:</p>
+        <ul class="tax-list">
+          <li>
+            <span class="tax-check"><svg width="11" height="11" fill="none" stroke="#d97706" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+            You are the sole owner of the company (Single-Member LLC)
+          </li>
+          <li>
+            <span class="tax-check"><svg width="11" height="11" fill="none" stroke="#d97706" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+            You are not a US citizen or resident
+          </li>
+          <li>
+            <span class="tax-check"><svg width="11" height="11" fill="none" stroke="#d97706" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+            You do not have employees in the United States
+          </li>
+          <li>
+            <span class="tax-check"><svg width="11" height="11" fill="none" stroke="#d97706" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+            You do not receive payments from US clients
+          </li>
+        </ul>
+        <p class="tax-note">Instead, you pay taxes only in the country where you reside.</p>
+      </div>
+
+      <!-- Globe -->
+      <div class="tax-globe-wrap">
+        <canvas id="tax-globe"></canvas>
+        <!-- Tax badge -->
+        <div class="tax-globe-badge">
+          <div class="tax-globe-badge-icon"><span>%</span></div>
+          <div class="tax-globe-badge-text">
+            <strong>0% US Tax</strong>
+            <em>For eligible non-residents</em>
+          </div>
+        </div>
+        <!-- Countries badge -->
+        <div class="tax-globe-badge2">
+          <svg width="14" height="14" fill="none" stroke="#fad333" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          <div>
+            <span>180+ countries</span><br>
+            <em>Operate from anywhere</em>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
 <!-- ===================== LAUNCH IN NO TIME ===================== -->
 <style>
-  /* ---- Timeline base styles ---- */
-  #timeline-section { background: #fff; padding: 108px 16px; }
-
+  #timeline-section { background: #F9FAFB; padding: 108px 16px; }
   .tl-steps-wrap { position: relative; }
 
-  /* The master growing yellow fill line (covers step 1 through 5) */
+  /* Fill line — gradient, pill-shaped */
   .tl-fill-line {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 0;
-    width: 4px;
-    height: 0;
-    background: #fbde66;
-    z-index: 2;
-    transition: height 0.08s linear;
-    pointer-events: none;
+    position: absolute; left: 50%; transform: translateX(-50%);
+    top: 0; width: 5px; height: 0;
+    background: linear-gradient(to bottom, #fad333, #f59e0b);
+    z-index: 2; transition: height 0.08s linear;
+    pointer-events: none; border-radius: 10px;
   }
 
-  /* Each step row */
   .tl-step {
-    position: relative;
-    max-width: 890px;
-    margin: 0 auto;
-    display: flex;
-    gap: 0;
-    padding-bottom: 96px;
+    position: relative; max-width: 890px; margin: 0 auto;
+    display: flex; gap: 0; padding-bottom: 96px;
   }
   #tl-step5 { padding-bottom: 0; }
 
-  /* Background vertical line (light yellow) — runs full height of each step */
+  /* Track line */
   .tl-step::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 0;
-    height: 100%;
-    width: 4px;
-    background: #fef4cc;
-    z-index: 0;
+    content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+    top: 0; height: 100%; width: 5px; background: #fef4cc; z-index: 0; border-radius: 10px;
   }
   #tl-step5::after { display: none; }
 
-  /* Square marker dot at top of each step */
+  /* Marker — circle */
   .tl-step::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 0;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    border: 2px solid #fbde66;
-    background: #fff;
-    z-index: 3;
-    transition: background 0.3s;
+    content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+    top: 0; width: 28px; height: 28px; border-radius: 50%;
+    border: 3px solid #fad333; background: #fff; z-index: 3;
+    transition: background 0.3s, box-shadow 0.3s;
   }
 
-  /* Left column */
   .tl-left {
-    flex: 1;
-    padding-right: 110px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
-    padding-top: 2px;
+    flex: 1; padding-right: 110px; display: flex; flex-direction: column;
+    align-items: flex-end; text-align: right; padding-top: 2px;
   }
+  .tl-right { flex: 1; padding-left: 110px; padding-top: 2px; }
 
-  /* Right column */
-  .tl-right {
-    flex: 1;
-    padding-left: 110px;
-    padding-top: 2px;
-  }
-
-  /* Step badge */
+  /* Badge — pill with dot */
   .tl-badge {
-    display: inline-block;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.2;
-    padding: 10px 16px;
-    border-radius: 8px;
-    background: #f6f6f6;
-    color: #000;
-    margin-bottom: 16px;
-    transition: background 0.3s, color 0.3s;
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 600; padding: 7px 14px;
+    border-radius: 100px; background: #f3f3f3; color: #555;
+    margin-bottom: 16px; transition: background 0.3s, color 0.3s;
+    letter-spacing: 0.01em;
+  }
+  .tl-badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #ccc; flex-shrink: 0; transition: background 0.3s;
   }
 
-  /* Step heading */
-  .tl-step h3 {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin: 0;
-    color: #000;
+  .tl-step h3 { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0; color: #000; }
+
+  /* Card */
+  .tl-card { background: #f7f7f7; border-radius: 28px; padding: 28px; transition: background 0.35s; }
+
+  /* Illustration pill row */
+  .tl-card-illu { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+  .tl-illu-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 13px 5px 6px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; color: #444;
+  }
+  .tl-illu-icon {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
 
-  /* Right card */
-  .tl-card {
-    background: #f6f6f6;
-    border-radius: 32px;
-    padding: 32px;
-    transition: background 0.35s;
-  }
+  .tl-card p.tl-desc { margin: 0 0 22px; font-size: 15px; line-height: 1.65; color: #333; }
 
-  .tl-card p.tl-desc {
-    margin: 0 0 32px;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #000;
+  /* Bullet list */
+  .tl-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .tl-card ul li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 500; line-height: 1.5; color: #111; }
+  .tl-li-icon {
+    flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #e0e0e0; margin-top: 1px; transition: background 0.3s;
   }
+  .tl-card ul li span { display: block; font-size: 12px; font-weight: 400; color: #888; margin-top: 2px; }
 
-  /* Bullet list with checkmarks */
-  .tl-card ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .tl-card ul li {
-    padding-left: 32px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-8' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-size: 20px;
-    background-position: left 2px;
-    font-weight: 500;
-    line-height: 24px;
-    font-size: 15px;
-  }
-  .tl-card ul li span {
-    display: block;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 22px;
-    color: #545454;
-  }
-
-  /* Step time */
+  /* Time — pill */
   .tl-time {
-    margin: 32px 0 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 500;
-    font-size: 15px;
-    color: #000;
-    transition: color 0.3s;
+    margin: 22px 0 0; display: inline-flex; align-items: center; gap: 6px;
+    font-weight: 600; font-size: 13px; color: #555;
+    background: #ebebeb; padding: 5px 13px; border-radius: 100px;
+    transition: background 0.3s, color 0.3s;
   }
   .tl-time svg path { transition: stroke 0.3s; }
 
-  /* ---- ACTIVE STATE ---- */
-  .tl-step.tl-active::before {
-    background: #fbde66;
-  }
-  .tl-step.tl-active .tl-badge {
-    background: #fde999;
-    color: #74593f;
-  }
-  .tl-step.tl-active .tl-card {
-    background: #fef4cc;
-  }
-  .tl-step.tl-active .tl-time {
-    color: #957800;
-  }
-  .tl-step.tl-active .tl-time svg path {
-    stroke: #957800;
-  }
+  /* Active */
+  .tl-step.tl-active::before { background: #fad333; box-shadow: 0 0 0 5px rgba(250,211,51,0.2); }
+  .tl-step.tl-active .tl-badge { background: #fef4cc; color: #7a5800; }
+  .tl-step.tl-active .tl-badge-dot { background: #f59e0b; }
+  .tl-step.tl-active .tl-card { background: #fef9e7; }
+  .tl-step.tl-active .tl-li-icon { background: #fad333; }
+  .tl-step.tl-active .tl-time { background: #fde68a; color: #7a5800; }
+  .tl-step.tl-active .tl-time svg path { stroke: #7a5800; }
 
-  /* ---- Mobile ---- */
+  /* Mobile */
   @media (max-width: 768px) {
     #timeline-section { padding: 64px 16px; }
-    .tl-step {
-      flex-direction: column;
-      padding-left: 52px;
-      padding-bottom: 64px;
-    }
-    .tl-step::before { left: 0; transform: none; width: 28px; height: 28px; }
-    .tl-step::after  { left: 14px; transform: none; }
-    .tl-fill-line    { left: 14px; transform: none; }
-    .tl-left { align-items: flex-start; text-align: left; padding-right: 0; padding-bottom: 24px; }
+    .tl-step { flex-direction: column; padding-left: 52px; padding-bottom: 64px; }
+    .tl-step::before { left: 0; transform: none; width: 26px; height: 26px; }
+    .tl-step::after  { left: 13px; transform: none; }
+    .tl-fill-line    { left: 13px; transform: none; }
+    .tl-left { align-items: flex-start; text-align: left; padding-right: 0; padding-bottom: 20px; }
     .tl-right { padding-left: 0; }
     .tl-step h3 { font-size: 18px; }
   }
@@ -524,40 +824,32 @@
 
 <section id="timeline-section">
   <div style="max-width:890px;margin:0 auto;text-align:center;margin-bottom:56px;">
-    <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;margin:0 0 24px;">Launch in No Time.</h2>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:600;font-size:15px;padding:12px 22px;border-radius:100px;text-decoration:none;">
-        Start Your Business
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
-      </a>
-    </div>
+    <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;margin:0;">From Idea to Live Business<span style="color:#fad333;">.</span></h2>
   </div>
 
-  <!-- Steps container -->
   <div class="tl-steps-wrap" style="max-width:890px;margin:0 auto;position:relative;">
-    <!-- Animated yellow fill line (positioned by JS) -->
     <div class="tl-fill-line" id="tl-fill"></div>
 
     <!-- STEP 1 -->
     <div class="tl-step" id="tl-step1">
       <div class="tl-left">
-        <span class="tl-badge">Step 1</span>
-        <h3>Submit Your Information<br>Through Our User-Friendly<br>Dashboard</h3>
+        <span class="tl-badge"><span class="tl-badge-dot"></span>Step 01</span>
+        <h3>Tell Us About<br>Your Future Business</h3>
       </div>
       <div class="tl-right">
         <div class="tl-card">
-          <p class="tl-desc">To kick off the process, you'll need to provide some basic information about your future business.</p>
+          <div class="tl-card-illu">
+            <div class="tl-illu-pill" style="background:#EEF3FE;">
+              <div class="tl-illu-icon" style="background:#dbeafe;"><svg width="13" height="13" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+              Quick Form
+            </div>
+          </div>
+          <p class="tl-desc">A short, guided form is all it takes to begin. We only ask for what's actually necessary.</p>
           <ul>
-            <li>Company Information <span>(Preferred Name, Entity Type, State, and a Few Other Basics)</span></li>
-            <li>Members Information <span>(Legal Name, Address, Ownership, and a Few Additional Details)</span></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Business name, type &amp; state<span>Choose your entity and preferred formation state</span></div></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Founder details &amp; ownership split<span>Legal names, addresses and percentage ownership</span></div></li>
           </ul>
-          <p class="tl-time">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5C14.1421 2.5 17.5 5.85786 17.5 10Z" stroke="black" stroke-width="1.6"/>
-              <path d="M10 5.833L10 9.583L10 9.599C10 9.849 10.125 10.083 10.333 10.222L12.5 11.666" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            15 minutes
-          </p>
+          <p class="tl-time"><svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.858 17.5 2.5 14.142 2.5 10C2.5 5.858 5.858 2.5 10 2.5C14.142 2.5 17.5 5.858 17.5 10Z" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.833V9.6C10 9.85 10.125 10.083 10.333 10.222L12.5 11.666" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>~5 minutes</p>
         </div>
       </div>
     </div>
@@ -565,24 +857,23 @@
     <!-- STEP 2 -->
     <div class="tl-step" id="tl-step2">
       <div class="tl-left">
-        <span class="tl-badge">Step 2</span>
-        <h3>Start Your U.S. Company<br>in Any of The 50 States</h3>
+        <span class="tl-badge"><span class="tl-badge-dot"></span>Step 02</span>
+        <h3>We Register Your<br>Company in Any State</h3>
       </div>
       <div class="tl-right">
         <div class="tl-card">
-          <p class="tl-desc">We help you set up everything you need to start your business in any state.</p>
+          <div class="tl-card-illu">
+            <div class="tl-illu-pill" style="background:#FEF4CC;">
+              <div class="tl-illu-icon" style="background:#fde68a;"><svg width="13" height="13" fill="none" stroke="#d97706" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+              Formation
+            </div>
+          </div>
+          <p class="tl-desc">No lawyers, no paperwork on your end. We file everything on your behalf and get your entity live.</p>
           <ul>
-            <li>Company Formation <span>in Any U.S. State</span></li>
-            <li>Operating Agreement &amp; Articles of Organization</li>
-            <li>Registered Agent Service <span>for Secure Document Handling</span></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Operating agreement &amp; articles of organization</div></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Registered agent for official mail<span>We receive and forward all state correspondence</span></div></li>
           </ul>
-          <p class="tl-time">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5C14.1421 2.5 17.5 5.85786 17.5 10Z" stroke="black" stroke-width="1.6"/>
-              <path d="M10 5.833L10 9.583L10 9.599C10 9.849 10.125 10.083 10.333 10.222L12.5 11.666" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            1 week (on average)
-          </p>
+          <p class="tl-time"><svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.858 17.5 2.5 14.142 2.5 10C2.5 5.858 5.858 2.5 10 2.5C14.142 2.5 17.5 5.858 17.5 10Z" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.833V9.6C10 9.85 10.125 10.083 10.333 10.222L12.5 11.666" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>~24 hours</p>
         </div>
       </div>
     </div>
@@ -590,23 +881,23 @@
     <!-- STEP 3 -->
     <div class="tl-step" id="tl-step3">
       <div class="tl-left">
-        <span class="tl-badge">Step 3</span>
-        <h3>Secure Your Business<br>Documentation</h3>
+        <span class="tl-badge"><span class="tl-badge-dot"></span>Step 03</span>
+        <h3>Get Your Official<br>Business Documents</h3>
       </div>
       <div class="tl-right">
         <div class="tl-card">
-          <p class="tl-desc">We secure your Business Documents needed for opening a business deposit account, hiring employees, and filing taxes.</p>
+          <div class="tl-card-illu">
+            <div class="tl-illu-pill" style="background:#D0F4DB;">
+              <div class="tl-illu-icon" style="background:#bbf7d0;"><svg width="13" height="13" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+              IRS Documents
+            </div>
+          </div>
+          <p class="tl-desc">Your EIN and full document bundle arrive so you can open accounts, hire staff, and file taxes without delay.</p>
           <ul>
-            <li>Essential Business Documents</li>
-            <li>EIN (Tax ID) <span>1–2 business days for U.S. residents; 4–6 weeks for international</span></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Complete business document package</div></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>EIN (Tax ID) obtained on your behalf<span>1–2 days for US residents · 4–6 weeks international</span></div></li>
           </ul>
-          <p class="tl-time">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5C14.1421 2.5 17.5 5.85786 17.5 10Z" stroke="black" stroke-width="1.6"/>
-              <path d="M10 5.833L10 9.583L10 9.599C10 9.849 10.125 10.083 10.333 10.222L12.5 11.666" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            1–2 business days
-          </p>
+          <p class="tl-time"><svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.858 17.5 2.5 14.142 2.5 10C2.5 5.858 5.858 2.5 10 2.5C14.142 2.5 17.5 5.858 17.5 10Z" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.833V9.6C10 9.85 10.125 10.083 10.333 10.222L12.5 11.666" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>3 to 5 weeks</p>
         </div>
       </div>
     </div>
@@ -614,24 +905,24 @@
     <!-- STEP 4 -->
     <div class="tl-step" id="tl-step4">
       <div class="tl-left">
-        <span class="tl-badge">Step 4</span>
-        <h3>Set Up Your<br>U.S. Deposit Account</h3>
+        <span class="tl-badge"><span class="tl-badge-dot"></span>Step 04</span>
+        <h3>Open U.S. bank accounts and payment processors</h3>
       </div>
       <div class="tl-right">
         <div class="tl-card">
-          <p class="tl-desc">Once you get your business documents you can apply for a U.S. business account via our partner portal.</p>
+          <div class="tl-card-illu">
+            <div class="tl-illu-pill" style="background:#F2D1CC;">
+              <div class="tl-illu-icon" style="background:#fecaca;"><svg width="13" height="13" fill="none" stroke="#dc2626" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div>
+              Accept Payments
+            </div>
+          </div>
+          <p class="tl-desc">We help you open U.S. bank accounts and payment processors, so you can start operating globally without friction.</p>
           <ul>
-            <li>Business Documents Required</li>
-            <li>Passport Required</li>
-            <li>Apply via doola's Partner Portal</li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Apply via our verified partner portal</div></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Only passport &amp; business docs needed</div></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Accessible from anywhere in the world</div></li>
           </ul>
-          <p class="tl-time">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5C14.1421 2.5 17.5 5.85786 17.5 10Z" stroke="black" stroke-width="1.6"/>
-              <path d="M10 5.833L10 9.583L10 9.599C10 9.849 10.125 10.083 10.333 10.222L12.5 11.666" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            3–5 business days
-          </p>
+          <p class="tl-time"><svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.858 17.5 2.5 14.142 2.5 10C2.5 5.858 5.858 2.5 10 2.5C14.142 2.5 17.5 5.858 17.5 10Z" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.833V9.6C10 9.85 10.125 10.083 10.333 10.222L12.5 11.666" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>3 business days</p>
         </div>
       </div>
     </div>
@@ -639,23 +930,24 @@
     <!-- STEP 5 -->
     <div class="tl-step" id="tl-step5">
       <div class="tl-left">
-        <span class="tl-badge">Step 5</span>
-        <h3>Run &amp; Grow<br>Your Business</h3>
+        <span class="tl-badge"><span class="tl-badge-dot"></span>Step 05</span>
+        <h3>Your company is ready to grow and accept payments.</h3>
       </div>
       <div class="tl-right">
         <div class="tl-card">
-          <p class="tl-desc">Your business is fully set up and compliant, so you're ready to dive into your work with confidence.</p>
+          <div class="tl-card-illu">
+            <div class="tl-illu-pill" style="background:#FEF9E0;">
+              <div class="tl-illu-icon" style="background:#fef08a;"><svg width="13" height="13" fill="none" stroke="#ca8a04" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div>
+              Growth
+            </div>
+          </div>
+          <p class="tl-desc">We give you everything you need to run your LLC efficiently at the lowest possible cost.</p>
           <ul>
-            <li>Additional Services <span>Keep your company in good standing with our compliance tools</span></li>
-            <li>Stay Compliant <span>We'll help you with your annual bookkeeping and tax filing</span></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>All state compliance requirements covered</div></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Clear guidance on IRS obligations</div></li>
+            <li><span class="tl-li-icon"><svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span><div>Step-by-step guides to maintain your LLC at the lowest annual cost</div></li>
           </ul>
-          <p class="tl-time" style="margin-bottom:0;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5C14.1421 2.5 17.5 5.85786 17.5 10Z" stroke="black" stroke-width="1.6"/>
-              <path d="M10 5.833L10 9.583L10 9.599C10 9.849 10.125 10.083 10.333 10.222L12.5 11.666" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Ongoing
-          </p>
+          <p class="tl-time" style="margin-bottom:0;"><svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.858 17.5 2.5 14.142 2.5 10C2.5 5.858 5.858 2.5 10 2.5C14.142 2.5 17.5 5.858 17.5 10Z" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.833V9.6C10 9.85 10.125 10.083 10.333 10.222L12.5 11.666" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Ongoing</p>
         </div>
       </div>
     </div>
@@ -671,162 +963,129 @@
 
   function updateTimeline() {
     if (!wrap || !fillLine || steps.length === 0) return;
-
-    const wrapRect = wrap.getBoundingClientRect();
-    const wrapTop  = wrapRect.top + window.scrollY;
+    const wrapTop  = wrap.getBoundingClientRect().top + window.scrollY;
     const viewH    = window.innerHeight;
-    const trigger  = viewH * 0.55; // 55% down the viewport
-
-    // Grow the yellow fill line: tracks how far the user has scrolled into the section
-    const scrolled   = window.scrollY + trigger - wrapTop;
-    const totalHeight = wrap.offsetHeight;
-    const fillHeight  = Math.max(0, Math.min(totalHeight, scrolled));
+    const trigger  = viewH * 0.55;
+    const fillHeight = Math.max(0, Math.min(wrap.offsetHeight, window.scrollY + trigger - wrapTop));
     fillLine.style.height = fillHeight + 'px';
-
-    // Activate / deactivate each step
     steps.forEach(function(step) {
-      const rect = step.getBoundingClientRect();
-      // Activate when the top of the step is above 60% of the viewport
-      if (rect.top < viewH * 0.60) {
-        step.classList.add('tl-active');
-      } else {
-        step.classList.remove('tl-active');
-      }
+      step.classList.toggle('tl-active', step.getBoundingClientRect().top < viewH * 0.60);
     });
   }
 
   window.addEventListener('scroll', updateTimeline, { passive: true });
   window.addEventListener('resize', updateTimeline, { passive: true });
-  // Run once on load
   updateTimeline();
 })();
 </script>
 
-<!-- ===================== LLC or S-Corp ===================== -->
+<!-- ===================== LLC FOR FOREIGNERS ===================== -->
 <style>
-  /* ---- LLC / S-Corp tab section ---- */
-  #llc-scorp-section {
+  #llc-foreign-section {
     padding: 108px 16px;
     background: #fff;
   }
-
-  /* Tab navigation */
-  ul.structure {
+  .llc-foreign-cols {
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 0;
-    list-style: none;
-    gap: 0;
-    border-bottom: 1px solid #e2e2e2;
-    width: 250px;
-    margin: 56px auto 56px;
-  }
-  ul.structure li {
-    display: flex;
-    padding: 14px 24px 12px;
-    align-items: center;
-    gap: 12px;
-    color: #6b6b6b;
-    font-weight: 500;
-    line-height: 20px;
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
-    user-select: none;
-  }
-  ul.structure li.act { color: #000; border-bottom: 2px solid #000; }
-  ul.structure li.act svg path { stroke: #000; }
-
-  /* Tab panels */
-  .structure-tab { display: none; }
-  .structure-tab.act { display: flex; }
-  .structure-tab .str-cols {
-    display: flex;
-    align-items: center;
-    gap: 80px;
+    gap: 72px;
     max-width: 1000px;
-    margin: 0 auto;
-    width: 100%;
+    margin: 56px auto 0;
   }
-
-  /* Left image column */
-  .structure-tab-l {
+  .llc-foreign-img {
+    flex: 0 0 36%;
     position: relative;
-    flex: 0 0 48%;
   }
-  .structure-tab-l img {
+  .llc-foreign-img-inner {
     width: 100%;
-    max-width: 555px;
-    aspect-ratio: 1;
-    border-radius: 24px;
+    aspect-ratio: 1/1;
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+  }
+  .llc-foreign-img-inner img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     display: block;
   }
-  .structure-tab-cap {
+  /* warm amber overlay to match site palette */
+  .llc-foreign-img-inner::after {
+    content: '';
     position: absolute;
-    top: 50px;
-    right: 50px;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(250,211,51,0.18) 0%, rgba(217,119,6,0.22) 100%);
+    border-radius: 28px;
     pointer-events: none;
   }
-  .structure-tab-cap p {
-    color: #868686;
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 26px;
-    margin: 0;
+  /* floating stat badge */
+  .llc-foreign-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 12px 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
   }
-  .structure-tab-cap p .hl-light  { color: #e2e2e2; }
-  .structure-tab-cap p .hl-yellow { color: #fef4cc; }
+  .llc-foreign-badge-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #fef4cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .llc-foreign-badge-text { line-height: 1.3; }
+  .llc-foreign-badge-text strong { font-size: 15px; font-weight: 700; display: block; }
+  .llc-foreign-badge-text span { font-size: 12px; color: #888; }
 
-  /* Right content column */
-  .structure-tab-r {
-    flex: 0 0 52%;
-  }
-  .structure-tab-r h3 {
-    font-size: 24px;
-    font-weight: 700;
-    margin: 0 0 24px;
-  }
-  .structure-tab-r p.str-lead {
+  .llc-foreign-content { flex: 1; }
+  .llc-foreign-content p.llc-lead {
     font-size: 16px;
-    line-height: 1.6;
-    margin: 0 0 40px;
-    color: #111;
+    line-height: 1.7;
+    color: #444;
+    margin: 0 0 20px;
   }
-  .structure-tab-r p.str-note {
+  .llc-foreign-content p.llc-bridge {
     font-size: 15px;
-    font-weight: 500;
-    margin: 0 0 8px;
+    font-weight: 600;
     color: #111;
+    margin: 0 0 20px;
   }
-
-  /* Bullet lists */
-  .str-list {
+  .llc-foreign-list {
     list-style: none;
     padding: 0;
-    margin: 0 0 48px;
+    margin: 0 0 40px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
-  .str-list li {
-    padding-left: 32px;
-    background-repeat: no-repeat;
-    background-size: 20px 20px;
-    background-position: 0 2px;
+  .llc-foreign-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
     font-size: 15px;
-    line-height: 24px;
-    /* check icon */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Ccircle cx='10' cy='10' r='9' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M6 10.5l2.5 2.5 5-5' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    line-height: 1.5;
+    color: #111;
   }
-  .str-list li.str-no {
-    /* x icon */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Ccircle cx='10' cy='10' r='9' stroke='%23aaa' stroke-width='1.5'/%3E%3Cpath d='M7 7l6 6M13 7l-6 6' stroke='%23aaa' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
-    color: #888;
+  .llc-foreign-list li .llc-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fef4cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
   }
-
-  /* CTA button */
   .str-cta {
     display: inline-flex;
     align-items: center;
@@ -842,341 +1101,64 @@
   }
   .str-cta:hover { opacity: 0.8; }
 
-  @media (max-width: 992px) {
-    .structure-tab .str-cols { gap: 24px; }
-  }
   @media (max-width: 768px) {
-    #llc-scorp-section { padding: 64px 16px; }
-    ul.structure { margin: 32px auto 32px; }
-    .structure-tab .str-cols { flex-direction: column; }
-    .structure-tab-l { flex: none; width: 100%; }
-    .structure-tab-cap { top: 24px; right: 24px; }
-    .structure-tab-cap p { font-size: 16px; line-height: 22px; }
-    .structure-tab-r { flex: none; width: 100%; }
+    #llc-foreign-section { padding: 64px 16px; }
+    .llc-foreign-cols { flex-direction: column; gap: 32px; }
+    .llc-foreign-img { flex: none; width: 100%; }
+    .llc-foreign-img-inner { aspect-ratio: 4/3; }
   }
 </style>
 
-<section id="llc-scorp-section">
+<section id="llc-foreign-section">
   <div style="max-width:1000px;margin:0 auto;">
 
-    <!-- Heading -->
-    <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;text-align:center;margin:0;letter-spacing:-0.5px;">
-      LLC or S-Corp?<br>We'll Help You Decide.
+    <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;text-align:center;margin:0;max-width:680px;margin-left:auto;margin-right:auto;line-height:1.15;">
+      Foreigners Have Been Opening LLCs in the USA <span style="color:#d97706;">Since 1988</span>
     </h2>
 
-    <!-- Tab nav -->
-    <ul class="structure" id="str-tabs">
-      <li class="act" data-tab="llc-tab">
-        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
-          <path d="M13.833 2.89C15.067 3.503 15.916 4.778 15.916 6.25c0 1.472-.849 2.747-2.083 3.36M15.5 13.972c1.259.57 2.393 1.499 3.333 2.695M2.166 16.667C3.788 14.602 5.99 13.333 8.416 13.333c2.426 0 4.628 1.27 6.25 3.334M12.166 6.25c0 2.071-1.679 3.75-3.75 3.75S4.666 8.321 4.666 6.25s1.679-3.75 3.75-3.75 3.75 1.679 3.75 3.75Z" stroke="#6B6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        LLC
-      </li>
-      <li data-tab="scorp-tab">
-        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
-          <path d="M16.333 4.167L4.666 15.833M6.749 5.417a.833.833 0 1 1-1.667 0 .833.833 0 0 1 1.667 0Zm9.167 9.166a.833.833 0 1 1-1.667 0 .833.833 0 0 1 1.667 0Z" stroke="#6B6B6B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        S-Corp
-      </li>
-    </ul>
+    <div class="llc-foreign-cols">
 
-    <!-- LLC Tab -->
-    <div class="structure-tab act" id="llc-tab">
-      <div class="str-cols">
-        <div class="structure-tab-l">
-          <img src="https://www.doola.com/wp-content/uploads/2024/12/llcc-1.jpg.webp" alt="LLC founder" />
-          <div class="structure-tab-cap">
-            <p>Siddharth is an</p>
-            <p><span class="hl-light">Amazon Seller</span> who</p>
-            <p>started a <span class="hl-yellow">US LLC</span></p>
-            <p>from <span class="hl-light">India.</span></p>
+      <!-- Image -->
+      <div class="llc-foreign-img">
+        <div class="llc-foreign-img-inner">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=480&h=640&fit=crop&crop=top" alt="Professional founder working" />
+        </div>
+        <!-- Stat badge -->
+        <div class="llc-foreign-badge">
+          <div class="llc-foreign-badge-dot">
+            <svg width="18" height="18" fill="none" stroke="#d97706" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </div>
+          <div class="llc-foreign-badge-text">
+            <strong>30,000+ LLCs/month</strong>
+            <span>Wyoming alone</span>
           </div>
         </div>
-        <div class="structure-tab-r">
-          <h3>Limited Liability Companies (LLC)</h3>
-          <p class="str-lead">A Limited Liability Company (LLC) is a flexible business structure in the U.S. that offers personal liability protection and can have one or multiple owners (called members). It's popular among small business owners and entrepreneurs for its simplicity and tax flexibility.</p>
-          <ul class="str-list">
-            <li>Limited liability protection for owners</li>
-            <li>Simple management structure and easy to operate</li>
-            <li>Unlimited owners (U.S. and international)</li>
-            <li class="str-no">LLCs cannot issue stock</li>
-            <li class="str-no">Ownership represented by members</li>
-          </ul>
-          <a href="#" class="str-cta">
-            Start Your Business
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- S-Corp Tab -->
-    <div class="structure-tab" id="scorp-tab">
-      <div class="str-cols">
-        <div class="structure-tab-l">
-          <img src="https://www.doola.com/wp-content/uploads/2024/12/ccorp-3.jpg.webp" alt="S-Corp founder" />
-          <div class="structure-tab-cap">
-            <p>Jessica is a</p>
-            <p><span class="hl-light">Software Engineer</span></p>
-            <p>who started an</p>
-            <p><span class="hl-yellow">S-Corp</span> from</p>
-            <p><span class="hl-light">New York.</span></p>
-          </div>
-        </div>
-        <div class="structure-tab-r">
-          <h3>S-Corporation (S-Corp)</h3>
-          <p class="str-note">Only U.S. citizens or residents can be shareholders.</p>
-          <p class="str-lead">An S-Corporation (S-Corp) is a business structure that offers limited liability like a corporation but with the tax benefits of a pass-through entity. Profits and losses pass directly to the owners' personal income, avoiding double taxation.</p>
-          <ul class="str-list">
-            <li>Limited liability protection for owners</li>
-            <li>Pass-through taxation</li>
-            <li>Ability to raise capital by issuing stock</li>
-            <li class="str-no">Only U.S. citizens or residents can be shareholders</li>
-            <li class="str-no">Limited to 100 shareholders or fewer</li>
-          </ul>
-          <a href="#" class="str-cta">
-            Start Your Business
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<script>
-(function() {
-  const tabs = document.querySelectorAll('#str-tabs li');
-  tabs.forEach(function(tab) {
-    tab.addEventListener('click', function() {
-      // Deactivate all nav items and panels
-      tabs.forEach(function(t) { t.classList.remove('act'); });
-      document.querySelectorAll('.structure-tab').forEach(function(p) { p.classList.remove('act'); });
-      // Activate clicked tab
-      tab.classList.add('act');
-      document.getElementById(tab.dataset.tab).classList.add('act');
-    });
-  });
-})();
-</script>
-
-<!-- ===================== PRICING ===================== -->
-<section class="py-20 bg-neutral-50">
-  <div class="max-w-7xl mx-auto px-6">
-
-    <!-- Centered header -->
-    <div class="mb-10 text-center">
-      <h2 class="text-5xl font-black mb-4 text-gray-900">LLC or C-Corp?</h2>
-      <p class="text-gray-500 text-sm leading-relaxed">Choose the plan that's right for your business. Trusted by thousands, we help entrepreneurs around the world launch and grow their US company.</p>
-    </div>
-
-    <!-- Cards grid – 2 plans -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
-
-      <!-- Starter -->
-      <div class="bg-white border border-neutral-200 rounded-2xl p-6">
-        <div class="flex justify-between items-start mb-2">
-          <h3 class="text-2xl font-bold text-gray-900">Starter Plan</h3>
-        </div>
-        <p class="text-sm text-gray-500 mb-4">Perfect for solo founders who need to get their US entity formed quickly and affordably.</p>
-        <div class="flex items-baseline gap-1 mb-6">
-          <span class="text-4xl font-black text-gray-900">$0</span>
-          <span class="text-gray-500 text-sm">/yr</span>
-        </div>
-
-        <a href="#" class="block w-full text-center mb-6 py-4 text-base font-semibold rounded-xl bg-gradient-to-b from-neutral-600 to-neutral-900 shadow-lg shadow-neutral-900/30 border border-neutral-700 text-white hover:opacity-90">Get Started</a>
-
-        <div class="pt-4 border-t border-neutral-200">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Features</h4>
-          <p class="font-semibold text-sm text-gray-900 mb-3">Starter includes:</p>
-          <ul class="space-y-2">
-            <li class="flex items-center gap-3">
-              <span class="h-6 w-6 bg-white border border-primary rounded-full flex items-center justify-center flex-shrink-0">
-                <svg class="h-3.5 w-3.5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-sm font-semibold text-gray-600">LLC Formation</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span class="h-6 w-6 bg-white border border-primary rounded-full flex items-center justify-center flex-shrink-0">
-                <svg class="h-3.5 w-3.5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-sm font-semibold text-gray-600">Registered Agent (1 yr)</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span class="h-6 w-6 bg-white border border-primary rounded-full flex items-center justify-center flex-shrink-0">
-                <svg class="h-3.5 w-3.5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-sm font-semibold text-gray-600">Operating Agreement</span>
-            </li>
-            <li class="flex items-center gap-3 opacity-40">
-              <span class="h-6 w-6 bg-white border border-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
-                <svg class="h-3.5 w-3.5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
-              </span>
-              <span class="text-sm font-semibold text-gray-400">EIN Obtainment</span>
-            </li>
-            <li class="flex items-center gap-3 opacity-40">
-              <span class="h-6 w-6 bg-white border border-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
-                <svg class="h-3.5 w-3.5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
-              </span>
-              <span class="text-sm font-semibold text-gray-400">Business Banking</span>
-            </li>
-          </ul>
-        </div>
       </div>
 
-      <!-- Total Compliance (highlighted) -->
-      <div class="bg-primary border border-neutral-200 rounded-2xl p-6 relative ring-2 ring-yellow-400 shadow-lg shadow-yellow-200">
-        <div class="flex justify-between items-start mb-2">
-          <h3 class="text-2xl font-bold text-gray-900">Total Compliance Plan</h3>
-          <span class="bg-black text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap ml-2">Popular</span>
-        </div>
-        <p class="text-sm text-yellow-800 mb-4">Best value for growing businesses that need full compliance, banking, and tax support.</p>
-        <div class="flex items-baseline gap-1 mb-6">
-          <span class="text-4xl font-black text-gray-900">$199</span>
-          <span class="text-yellow-800 text-sm">/yr</span>
-        </div>
-
-        <a href="#" class="block w-full text-center mb-6 py-4 text-base font-semibold rounded-xl bg-gradient-to-b from-neutral-700 to-black shadow-lg shadow-black/30 border border-neutral-700 text-white hover:opacity-90">Get Started</a>
-
-        <div class="pt-4 border-t border-yellow-400/40">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-yellow-800 mb-2">Features</h4>
-          <p class="font-semibold text-sm text-gray-900 mb-3">Everything in Starter, plus:</p>
-          <ul class="space-y-2">
-            <li class="flex items-center gap-3">
-              <span class="h-6 w-6 bg-white border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <svg class="h-3.5 w-3.5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-sm font-semibold text-gray-800">EIN Obtainment</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span class="h-6 w-6 bg-white border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <svg class="h-3.5 w-3.5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-sm font-semibold text-gray-800">Business Banking</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span class="h-6 w-6 bg-white border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <svg class="h-3.5 w-3.5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-sm font-semibold text-gray-800">Annual Report Filing</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span class="h-6 w-6 bg-white border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <svg class="h-3.5 w-3.5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-sm font-semibold text-gray-800">Tax Filing (Federal)</span>
-            </li>
-          </ul>
-        </div>
+      <!-- Content -->
+      <div class="llc-foreign-content">
+        <p class="llc-lead">A clear signal of why this structure has become one of the most popular choices for entrepreneurs worldwide is the fact that over 30,000 LLCs are formed every month in the state of Wyoming alone.</p>
+        <p class="llc-lead">The US legal and financial system is considered one of the most stable and trusted in the world, which is why entrepreneurs globally choose to operate under a US company structure.</p>
+        <a href="#" class="str-cta">
+          Start Your Business
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+        </a>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- ===================== COMPARISON TABLE ===================== -->
-<section class="py-16 bg-white border-t border-gray-100">
-  <div class="max-w-3xl mx-auto px-6">
-    <h2 class="text-2xl font-black mb-8 text-center">Compare All Features</h2>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="border-b-2 border-gray-200">
-            <th class="text-left py-3 pr-4 font-semibold text-gray-500 text-xs w-1/2">Feature</th>
-            <th class="text-center py-3 px-4 font-bold text-xs w-1/4">Starter</th>
-            <th class="text-center py-3 px-4 font-bold text-xs w-1/4 bg-primary/10 rounded-t-xl">Total Compliance</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-100">
-          <!-- Formation -->
-          <tr class="bg-gray-50">
-            <td colspan="3" class="py-2 px-0 text-xs font-bold text-gray-400 uppercase tracking-wide">Formation</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">LLC or C-Corp Formation</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">Registered Agent Service</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">Operating Agreement</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">EIN Obtainment</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <!-- Banking -->
-          <tr class="bg-gray-50">
-            <td colspan="3" class="py-2 px-0 text-xs font-bold text-gray-400 uppercase tracking-wide">Banking</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">US Business Bank Account</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">Business Debit Card</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <!-- Compliance -->
-          <tr class="bg-gray-50">
-            <td colspan="3" class="py-2 px-0 text-xs font-bold text-gray-400 uppercase tracking-wide">Compliance</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">Annual Report Filing</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">Federal Tax Filing</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <!-- Support -->
-          <tr class="bg-gray-50">
-            <td colspan="3" class="py-2 px-0 text-xs font-bold text-gray-400 uppercase tracking-wide">Support</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">Email Support</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-xs text-gray-700">Priority Support</td>
-            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
-            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
-          </tr>
-          <!-- CTA row -->
-          <tr>
-            <td class="py-4 pr-4"></td>
-            <td class="py-4 px-4 text-center"><a href="#" class="inline-block border border-gray-300 text-black font-semibold py-2 px-4 rounded-full text-xs hover:bg-gray-50">Get Started</a></td>
-            <td class="py-4 px-4 text-center bg-primary/5"><a href="#" class="inline-block bg-black text-white font-semibold py-2 px-4 rounded-full text-xs hover:opacity-80">Get Started</a></td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>
 
 <!-- ===================== BUILT FOR FOUNDERS ===================== -->
-<section class="py-24 bg-white overflow-hidden">
+<section class="py-24 overflow-hidden" style="background:#F9FAFB;">
   <div class="max-w-7xl mx-auto px-6">
     <!-- Header -->
     <div class="flex flex-col items-center justify-center max-w-xl mx-auto mb-14 text-center">
       <div class="flex justify-center mb-5">
         <div class="border border-gray-200 py-1 px-4 rounded-lg text-sm font-medium text-gray-700">Testimonials</div>
       </div>
-      <h2 class="text-4xl font-black tracking-tight">Built for Founders. Loved by Founders.</h2>
-      <p class="text-gray-500 mt-4 text-sm leading-relaxed">See what entrepreneurs say about working with us.</p>
+      <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;margin:0 0 12px;">Built for Founders. Loved by Founders.</h2>
+      <p class="text-gray-500 text-sm leading-relaxed" style="margin-top:0;">See what entrepreneurs say about working with us.</p>
     </div>
 
     <!-- Scrolling columns -->
@@ -1390,12 +1372,218 @@
   </div>
 </section>
 
+<!-- ===================== PRICING ===================== -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Centered header -->
+    <div class="mb-10 text-center">
+      <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;margin:0 0 12px;">LLC or C-Corp?</h2>
+      <p class="text-gray-500 text-sm leading-relaxed">Choose the plan that's right for your business. Trusted by thousands, we help entrepreneurs around the world launch and grow their US company.</p>
+    </div>
+
+    <!-- Cards grid – 2 plans -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+
+      <!-- Starter -->
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-2xl font-bold text-gray-900">Starter Plan</h3>
+        </div>
+        <p class="text-sm text-gray-500 mb-4">Perfect for solo founders who need to get their US entity formed quickly and affordably.</p>
+        <div class="flex items-baseline gap-1 mb-6">
+          <span class="text-4xl font-black text-gray-900">$0</span>
+          <span class="text-gray-500 text-sm">/yr</span>
+        </div>
+
+        <a href="#" class="block w-full text-center mb-6 py-4 text-base font-semibold rounded-xl bg-gradient-to-b from-neutral-600 to-neutral-900 shadow-lg shadow-neutral-900/30 border border-neutral-700 text-white hover:opacity-90">Get Started</a>
+
+        <div class="pt-4 border-t border-neutral-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Features</h4>
+          <p class="font-semibold text-sm text-gray-900 mb-3">Starter includes:</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-3">
+              <span class="h-6 w-6 bg-white border border-primary rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 w-3.5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-sm font-semibold text-gray-600">LLC Formation</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="h-6 w-6 bg-white border border-primary rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 w-3.5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-sm font-semibold text-gray-600">Registered Agent (1 yr)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="h-6 w-6 bg-white border border-primary rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 w-3.5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-sm font-semibold text-gray-600">Operating Agreement</span>
+            </li>
+            <li class="flex items-center gap-3 opacity-40">
+              <span class="h-6 w-6 bg-white border border-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 w-3.5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+              </span>
+              <span class="text-sm font-semibold text-gray-400">EIN Obtainment</span>
+            </li>
+            <li class="flex items-center gap-3 opacity-40">
+              <span class="h-6 w-6 bg-white border border-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 w-3.5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+              </span>
+              <span class="text-sm font-semibold text-gray-400">Business Banking</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Total Compliance (highlighted) -->
+      <div class="bg-primary border border-neutral-200 rounded-2xl p-6 relative ring-2 ring-yellow-400 shadow-lg shadow-yellow-200">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-2xl font-bold text-gray-900">Total Compliance Plan</h3>
+          <span class="bg-black text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap ml-2">Popular</span>
+        </div>
+        <p class="text-sm text-yellow-800 mb-4">Best value for growing businesses that need full compliance, banking, and tax support.</p>
+        <div class="flex items-baseline gap-1 mb-6">
+          <span class="text-4xl font-black text-gray-900">$199</span>
+          <span class="text-yellow-800 text-sm">/yr</span>
+        </div>
+
+        <a href="#" class="block w-full text-center mb-6 py-4 text-base font-semibold rounded-xl bg-gradient-to-b from-neutral-700 to-black shadow-lg shadow-black/30 border border-neutral-700 text-white hover:opacity-90">Get Started</a>
+
+        <div class="pt-4 border-t border-yellow-400/40">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-yellow-800 mb-2">Features</h4>
+          <p class="font-semibold text-sm text-gray-900 mb-3">Everything in Starter, plus:</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-3">
+              <span class="h-6 w-6 bg-white border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 w-3.5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-sm font-semibold text-gray-800">EIN Obtainment</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="h-6 w-6 bg-white border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 w-3.5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-sm font-semibold text-gray-800">Business Banking</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="h-6 w-6 bg-white border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 w-3.5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-sm font-semibold text-gray-800">Annual Report Filing</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="h-6 w-6 bg-white border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="h-3.5 w-3.5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-sm font-semibold text-gray-800">Tax Filing (Federal)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPARISON TABLE ===================== -->
+<section class="py-16" style="background:#F9FAFB;">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;text-align:center;margin:0 0 32px;">Compare All Features</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b-2 border-gray-200">
+            <th class="text-left py-3 pr-4 font-semibold text-gray-500 text-xs w-1/2">Feature</th>
+            <th class="text-center py-3 px-4 font-bold text-xs w-1/4">Starter</th>
+            <th class="text-center py-3 px-4 font-bold text-xs w-1/4 bg-primary/10 rounded-t-xl">Total Compliance</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <!-- Formation -->
+          <tr class="bg-gray-50">
+            <td colspan="3" class="py-2 px-0 text-xs font-bold text-gray-400 uppercase tracking-wide">Formation</td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">LLC or C-Corp Formation</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">Registered Agent Service</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">Operating Agreement</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">EIN Obtainment</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <!-- Banking -->
+          <tr class="bg-gray-50">
+            <td colspan="3" class="py-2 px-0 text-xs font-bold text-gray-400 uppercase tracking-wide">Banking</td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">US Business Bank Account</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">Business Debit Card</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <!-- Compliance -->
+          <tr class="bg-gray-50">
+            <td colspan="3" class="py-2 px-0 text-xs font-bold text-gray-400 uppercase tracking-wide">Compliance</td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">Annual Report Filing</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">Federal Tax Filing</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <!-- Support -->
+          <tr class="bg-gray-50">
+            <td colspan="3" class="py-2 px-0 text-xs font-bold text-gray-400 uppercase tracking-wide">Support</td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">Email Support</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 text-xs text-gray-700">Priority Support</td>
+            <td class="py-3 px-4 text-center"><svg class="w-4 h-4 text-gray-300 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></td>
+            <td class="py-3 px-4 text-center bg-primary/5"><svg class="w-4 h-4 text-green-500 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></td>
+          </tr>
+          <!-- CTA row -->
+          <tr>
+            <td class="py-4 pr-4"></td>
+            <td class="py-4 px-4 text-center"><a href="#" class="inline-block border border-gray-300 text-black font-semibold py-2 px-4 rounded-full text-xs hover:bg-gray-50">Get Started</a></td>
+            <td class="py-4 px-4 text-center bg-primary/5"><a href="#" class="inline-block bg-black text-white font-semibold py-2 px-4 rounded-full text-xs hover:opacity-80">Get Started</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== FAQ ===================== -->
 <section class="py-24 bg-white">
   <div class="max-w-3xl mx-auto px-6">
     <!-- Label -->
     <p class="text-center text-sm font-bold mb-3" style="color:#b89a00; letter-spacing:0.08em;">FAQs</p>
-    <h2 class="text-4xl font-black text-center mb-16">Frequently Asked Questions.</h2>
+    <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;text-align:center;margin:0 0 56px;">Frequently Asked Questions.</h2>
     <!-- FAQ Items -->
     <div id="faq-list" class="divide-y divide-gray-200">
       <!-- Item 1 -->
@@ -1492,7 +1680,7 @@
     <div class="flex items-center overflow-hidden" style="background-color:#fde999; border-radius:40px; padding:0 80px;">
       <!-- Left -->
       <div class="flex-1 py-16">
-        <h2 class="text-4xl font-black mb-3 leading-tight">Less blah,<br>More doola.</h2>
+        <h2 style="font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.5px;margin:0 0 12px;line-height:1.1;">Less blah,<br>More doola.</h2>
         <p class="text-gray-700 text-base mb-8">Join doola and start building today.</p>
         <div class="flex items-center gap-3 flex-wrap">
           <a href="https://app.doola.com/" target="_blank" class="flex items-center gap-2 bg-black text-white font-semibold text-sm px-6 py-3 rounded-full hover:opacity-80 transition-opacity">
@@ -1563,6 +1751,31 @@
   function toggleFaq(item) {
     item.classList.toggle('open');
   }
+  // ===== COSMIC CARD 3D TILT =====
+  (function() {
+    var card = document.getElementById('cosmic-card');
+    if (!card) return;
+    var hovered = false;
+    var px = 5, py = -8, vx = 0.09, vy = 0.14, raf;
+    function autoRotate() {
+      if (hovered) return;
+      px += vx; py += vy;
+      if (Math.abs(px) > 12) vx *= -1;
+      if (Math.abs(py) > 12) vy *= -1;
+      card.style.transform = 'translateY(-50%) rotateX('+px+'deg) rotateY('+py+'deg)';
+      raf = requestAnimationFrame(autoRotate);
+    }
+    card.addEventListener('mouseenter', function() { hovered = true; cancelAnimationFrame(raf); });
+    card.addEventListener('mousemove', function(e) {
+      var r = card.getBoundingClientRect();
+      var rx = ((e.clientY - r.top - r.height/2) / (r.height/2)) * 22;
+      var ry = (-(e.clientX - r.left - r.width/2) / (r.width/2)) * 22;
+      card.style.transform = 'translateY(-50%) rotateX('+rx+'deg) rotateY('+ry+'deg)';
+    });
+    card.addEventListener('mouseleave', function() { hovered = false; raf = requestAnimationFrame(autoRotate); });
+    raf = requestAnimationFrame(autoRotate);
+  })();
+
   function showMoreFaq() {
     var hidden = document.querySelectorAll('.faq-hidden');
     hidden.forEach(function(el) { el.style.display = 'block'; el.classList.remove('faq-hidden'); });
@@ -1575,6 +1788,54 @@
 <script type="module">
   import createGlobe from 'https://esm.sh/cobe@0.6.3';
 
+  // ── Tax globe ──────────────────────────────────────────
+  const taxCanvas = document.getElementById('tax-globe');
+  if (taxCanvas) {
+    function initTaxGlobe() {
+      const size = taxCanvas.offsetWidth;
+      if (size === 0) return;
+      let phi = 0.8;
+      createGlobe(taxCanvas, {
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        width: size * Math.min(window.devicePixelRatio || 1, 2),
+        height: size * Math.min(window.devicePixelRatio || 1, 2),
+        phi: 0.8,
+        theta: 0.25,
+        dark: 0,
+        diffuse: 1.6,
+        mapSamples: 14000,
+        mapBrightness: 9,
+        baseColor: [1, 1, 1],
+        markerColor: [0.98, 0.83, 0.2],
+        glowColor: [0.98, 0.88, 0.2],
+        markers: [
+          { location: [40.7128, -74.006],  size: 0.06 },  // New York
+          { location: [51.5074, -0.1278],  size: 0.05 },  // London
+          { location: [1.3521,  103.8198], size: 0.05 },  // Singapore
+          { location: [48.8566, 2.3522],   size: 0.04 },  // Paris
+          { location: [-23.5505,-46.6333], size: 0.05 },  // São Paulo
+          { location: [19.076,  72.8777],  size: 0.05 },  // Mumbai
+          { location: [35.6762, 139.6503], size: 0.04 },  // Tokyo
+          { location: [-33.8688,151.2093], size: 0.04 },  // Sydney
+        ],
+        onRender(state) {
+          state.phi = phi;
+          phi += 0.004;
+        }
+      });
+      setTimeout(() => { taxCanvas.style.opacity = '1'; });
+    }
+    if (taxCanvas.offsetWidth > 0) {
+      initTaxGlobe();
+    } else {
+      const ro = new ResizeObserver(entries => {
+        if (entries[0]?.contentRect.width > 0) { ro.disconnect(); initTaxGlobe(); }
+      });
+      ro.observe(taxCanvas);
+    }
+  }
+
+  // ── Hero / card globe ───────────────────────────────────
   const canvas = document.getElementById('card-globe');
   if (canvas) {
     function init() {
